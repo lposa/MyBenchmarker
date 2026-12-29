@@ -1,0 +1,19 @@
+@use "@/styles/variables" as *;
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: auto;
+  background: $black;
+  color: $white;
+  font-size: 15px;
+  padding: 24px $page-gutter;
+
+  a {
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+}
