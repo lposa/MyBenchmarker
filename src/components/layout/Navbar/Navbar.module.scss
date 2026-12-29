@@ -1,0 +1,21 @@
+@use "@/styles/variables" as *;
+
+.header {
+  position: relative;
+  z-index: 2;
+  padding: 20px $page-gutter;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  background: $black;
+  color: $white;
+}
+
+.logo {
+  font-family: var(--font-sofia), "Arial Narrow", Impact, sans-serif;
+  font-weight: 900;
+  font-size: 34px;
+  line-height: 1;
+}

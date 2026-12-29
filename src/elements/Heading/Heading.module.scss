@@ -1,0 +1,32 @@
+.heading {
+  font-family: var(--font-sofia), "Arial Narrow", Impact, sans-serif;
+  font-weight: 900;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+// Card titles and review quotes
+.sm {
+  font-size: 50px;
+}
+
+// Section headings
+.md {
+  font-size: clamp(44px, 5vw, 64px);
+}
+
+// Page headings
+.lg {
+  font-size: clamp(52px, 6vw, 80px);
+}
+
+// Home hero quote
+.xl {
+  font-size: clamp(56px, 7.8vw, 112px);
+}
+
+// Media page title
+.xxl {
+  font-size: clamp(104px, 15vw, 216px);
+  line-height: 0.8;
+}

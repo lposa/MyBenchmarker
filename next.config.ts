@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  sassOptions: {
+    // Makes the shared variables available in every .scss file.
+    additionalData: `@use "@/styles/variables" as *;`,
+  },
 };
 
 export default nextConfig;

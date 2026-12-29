@@ -1,0 +1,8 @@
+// Available in every .scss file without importing (see sassOptions in next.config.ts).
+
+$black: #14181b; // Dark backgrounds, text on light
+$white: #ffffff; // Light backgrounds, text on dark
+$gray-light: #e9ecee; // Alternate card rows
+$gray: #c3c9cd; // Lines between cards
+
+$page-gutter: max(16px, 4vw); // Left and right page padding

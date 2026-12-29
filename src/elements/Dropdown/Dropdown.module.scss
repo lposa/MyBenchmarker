@@ -1,0 +1,19 @@
+.dropdown {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.select {
+  height: 44px;
+  padding: 0 12px;
+  border: 2px solid $white;
+  border-radius: 0;
+  background: $black;
+  color: $white;
+  color-scheme: dark; // Makes the browser's own arrow and option list dark
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
