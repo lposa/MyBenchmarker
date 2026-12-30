@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
     // Makes the shared variables available in every .scss file.
     additionalData: `@use "@/styles/variables" as *;`,
   },
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "image.tmdb.org", pathname: "/t/p/**" },
+    ],
+  },
 };
 
 export default nextConfig;

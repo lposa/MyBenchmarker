@@ -1,0 +1,77 @@
+.titleCardContainer {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+
+  &Left,
+  &Right {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &Left {
+    flex: 1 1 260px;
+    align-items: flex-start;
+
+    .posterLink {
+      display: block;
+      width: 100%;
+
+      // Drawn inside the poster, because the page edge cuts off an outer outline.
+      // Black and white together show up on any image.
+      &:focus-visible {
+        outline: 4px solid $black;
+        outline-offset: -4px;
+
+        .poster {
+          outline: 4px solid $white;
+          outline-offset: -8px;
+        }
+      }
+    }
+
+    .poster {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      object-position: 50% 30%;
+
+      &.wide {
+        aspect-ratio: 2 / 1;
+      }
+    }
+
+    .watchLink {
+      margin: 20px max(16px, 1.6vw) 24px;
+    }
+  }
+
+  &Right {
+    flex: 1.2 1 300px;
+    gap: 20px;
+    padding: 28px max(16px, 2.2vw) 32px;
+
+    .titleContainer {
+      display: flex;
+      flex-direction: column;
+      row-gap: 8px;
+    }
+
+    .reviewContainer {
+      display: flex;
+      flex-direction: column;
+      row-gap: 8px;
+
+      .reviewRecommendationContainer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        font-weight: 600;
+      }
+    }
+  }
+}
