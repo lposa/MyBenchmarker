@@ -1,0 +1,33 @@
+@use "@/styles/variables" as *;
+
+.segmentedButtonsContainer {
+  display: inline-flex;
+  border: 2px solid $black;
+  color: $black;
+}
+
+.segmentedButton {
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.active {
+  background: $black;
+  color: $white;
+}
+
+.onDark {
+  border-color: $white;
+  color: $white;
+
+  .active {
+    background: $white;
+    color: $black;
+  }
+}
