@@ -3,6 +3,8 @@ import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { VerdictBadge } from "@/components/VerdictBadge/VerdictBadge";
 import { SegmentedButtons } from "@/components/SegmentedButtons/SegmentedButtons";
 import { useState } from "react";
+import { TitleCard } from "@/components/TitleCard/TitleCard";
+import { sampleTitles } from "@/lib/sample-data";
 
 const WATCH_URL = "https://www.themoviedb.org/movie/677179/watch?locale=US";
 
@@ -55,6 +57,9 @@ export default function Home() {
             onDark
           />
         </div>
+
+        <TitleCard title={sampleTitles.slice(0, -1)} />
+        <TitleCard title={sampleTitles.slice(-1)} wide />
       </main>
     </div>
   );
