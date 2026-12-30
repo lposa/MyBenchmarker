@@ -38,10 +38,6 @@
       aspect-ratio: 2 / 3;
       object-fit: cover;
       object-position: 50% 30%;
-
-      &.wide {
-        aspect-ratio: 2 / 1;
-      }
     }
 
     .watchLink {
@@ -72,6 +68,18 @@
         gap: 6px 10px;
         font-weight: 600;
       }
+    }
+  }
+}
+
+// Phones have one card per row anyway, so this only matters on desktop
+.wide {
+  @include desktop-small {
+    grid-column: 1 / -1;
+
+    // Keeps the poster about as big as in the other cards, so it isn't cropped
+    .titleCardContainerLeft {
+      flex: 0 0 max(260px, 23.2%);
     }
   }
 }

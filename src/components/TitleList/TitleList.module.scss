@@ -1,0 +1,64 @@
+.titleList {
+  &Header {
+    // Phones: text on top, filter below
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 56px $page-gutter 48px;
+
+    // 1024px and up: side by side
+    @include desktop-small {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    &Text {
+      max-width: 600px;
+
+      h1 {
+        margin-bottom: 14px;
+      }
+
+      @include desktop-small {
+        max-width: 860px;
+      }
+
+      p {
+        max-width: 600px;
+      }
+    }
+  }
+
+  &Grid {
+    // Phones: one column
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+    padding-top: 1px;
+    background: $gray; // Shows through the gaps as thin lines
+
+    // Every card covers the gray behind it
+    > * {
+      background: $white;
+    }
+
+    // One card per row, so every second card is shaded
+    @include mobile {
+      > :nth-child(even) {
+        background: $gray-light;
+      }
+    }
+
+    // Two cards per row, so cards 3 and 4 are shaded, then 7 and 8, and so on
+    @include desktop-small {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      > :nth-child(4n + 3),
+      > :nth-child(4n + 4) {
+        background: $gray-light;
+      }
+    }
+  }
+}

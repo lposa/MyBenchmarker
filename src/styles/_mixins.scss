@@ -1,0 +1,28 @@
+// Available in every .scss file without importing (see sassOptions in next.config.ts).
+//
+// Mobile first: write the phone styles without a mixin, then add what changes on
+// bigger screens. "desktop-small" also applies on large desktops.
+
+$desktop-small: 1024px;
+$desktop-large: 1440px;
+
+// Only below 1024px. For the rare style that bigger screens shouldn't get at all.
+@mixin mobile {
+  @media (width < #{$desktop-small}) {
+    @content;
+  }
+}
+
+// 1024px and up
+@mixin desktop-small {
+  @media (width >= #{$desktop-small}) {
+    @content;
+  }
+}
+
+// 1440px and up
+@mixin desktop-large {
+  @media (width >= #{$desktop-large}) {
+    @content;
+  }
+}

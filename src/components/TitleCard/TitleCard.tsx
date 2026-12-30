@@ -14,8 +14,8 @@ const MEDIA_TYPE_LABELS: Record<MediaType, string> = {
 };
 
 interface ITitleCard {
-  title: TitleSummary[];
-  /** Shows a 2:1 poster, for a card that spans the full width. */
+  title: TitleSummary;
+  /** Fills the whole grid row on desktop. */
   wide?: boolean;
 }
 
@@ -40,51 +40,46 @@ export const TitleCard = ({ title, wide = false }: ITitleCard) => {
     ));
   };
 
-  return title.map((item) => {
-    const mediaHref = `/media/${item.mediaType}/${item.id}`;
+  const mediaHref = `/media/${title.mediaType}/${title.id}`;
 
-    return (
-      <article
-        key={`${item.mediaType}-${item.id}`}
-        className={styles.titleCardContainer}
-      >
-        <div className={styles.titleCardContainerLeft}>
-          <Link
-            href={mediaHref}
-            className={styles.posterLink}
-            aria-label={item.title}
+  return (
+    <article className={clsx(styles.titleCardContainer, wide && styles.wide)}>
+      <div className={styles.titleCardContainerLeft}>
+        <Link
+          href={mediaHref}
+          className={styles.posterLink}
+          aria-label={title.title}
+        >
+          <Image
+            className={styles.poster}
+            src={title.imageUrl}
+            alt=""
+            width={500}
+            height={750}
+          />
+        </Link>
+        {title.streamingUrl && (
+          <ButtonLink
+            href={title.streamingUrl}
+            variant="secondary"
+            className={styles.watchLink}
+            aria-label={`Where to watch ${title.title}`}
           >
-            <Image
-              className={clsx(styles.poster, wide && styles.wide)}
-              src={item.imageUrl}
-              alt=""
-              width={500}
-              height={750}
-            />
-          </Link>
-          {item.streamingUrl && (
-            <ButtonLink
-              href={item.streamingUrl}
-              variant="secondary"
-              className={styles.watchLink}
-              aria-label={`Where to watch ${item.title}`}
-            >
-              Where to watch
-            </ButtonLink>
-          )}
+            Where to watch
+          </ButtonLink>
+        )}
+      </div>
+      <div className={styles.titleCardContainerRight}>
+        <div className={styles.titleContainer}>
+          <Heading as="h2" size="sm">
+            <Link href={mediaHref}>{title.title}</Link>
+          </Heading>
+          <Paragraph size="sm">
+            {MEDIA_TYPE_LABELS[title.mediaType]}, {title.releaseYear}
+          </Paragraph>
         </div>
-        <div className={styles.titleCardContainerRight}>
-          <div className={styles.titleContainer}>
-            <Heading as="h2" size="sm">
-              <Link href={mediaHref}>{item.title}</Link>
-            </Heading>
-            <Paragraph size="sm">
-              {MEDIA_TYPE_LABELS[item.mediaType]}, {item.releaseYear}
-            </Paragraph>
-          </div>
-          {renderReviews(item.reviews)}
-        </div>
-      </article>
-    );
-  });
+        {renderReviews(title.reviews)}
+      </div>
+    </article>
+  );
 };
