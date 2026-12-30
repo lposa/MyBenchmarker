@@ -1,19 +1,33 @@
 import type { ComponentProps } from "react";
+import Link from "next/link";
 import clsx from "clsx";
 import styles from "./ButtonLink.module.scss";
 
-type ButtonLinkProps = ComponentProps<"a"> & {
+type ButtonLinkProps = Omit<ComponentProps<"a">, "href"> & {
+  /** Start it with "/" for a page on this site. Other links get an arrow. */
+  href: string;
   variant?: "primary" | "secondary";
 };
 
 export const ButtonLink = ({
+  href,
   variant = "primary",
   className,
   children,
   ...props
 }: ButtonLinkProps) => {
+  const buttonClassName = clsx(styles.button, styles[variant], className);
+
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} className={buttonClassName} {...props}>
+        {children}
+      </Link>
+    );
+  }
+
   return (
-    <a className={clsx(styles.button, styles[variant], className)} {...props}>
+    <a href={href} className={buttonClassName} {...props}>
       {children}
       <svg
         aria-hidden="true"

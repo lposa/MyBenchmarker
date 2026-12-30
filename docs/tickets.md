@@ -16,7 +16,7 @@ Work from top to bottom: each ticket only depends on the ones above it. Tick a t
 | [ ]  | [MB-7 TitleCard](#mb-7-titlecard)                                             | `components/home/TitleCard`   | M    |
 | [ ]  | [MB-8 TitleList](#mb-8-titlelist)                                             | `components/home/TitleList`   | M    |
 | [ ]  | [MB-9 Hero](#mb-9-hero)                                                       | `components/layout/Hero`      | L    |
-| [ ]  | [MB-10 HomeHero](#mb-10-homehero)                                             | `components/home/HomeHero`    | M    |
+| [ ]  | [MB-10 HomeHero](#mb-10-homehero)                                             | `components/HomeHero`         | M    |
 | [ ]  | [MB-11 MediaHero and media page](#mb-11-mediahero-and-media-page)             | `components/media/MediaHero`  | M    |
 | [ ]  | [MB-12 ReviewList](#mb-12-reviewlist)                                         | `components/media/ReviewList` | S    |
 | [ ]  | [MB-13 Connect the region and the API](#mb-13-connect-the-region-and-the-api) | `lib`, `app`                  | L    |
@@ -197,14 +197,21 @@ The shared layout for the large dark section on both pages: text on the left, ar
 
 ## MB-10 HomeHero
 
-A featured title told through one reviewer's words. Uses MB-4, MB-5, MB-6 and MB-9.
+A featured title at the top of the home page, with one reviewer's verdict. Uses MB-4, MB-5 and MB-9.
 
-- **Content:** the review as very large text (`clamp(56px, 7.8vw, 112px)`), reviewer name, badge, a link to the title, a reviewer picker and "Where to watch".
+This differs from the design on purpose: no review quote and no reviewer picker. The full reviews are on the title's page.
+
+- **Props:** `title: TitleDetails`
+- **Content:** the title as very large text (`clamp(56px, 7.8vw, 112px)`), the first reviewer's badge and name, "See reviews" and "Where to watch".
+- **Reviewer:** the first one in `reviews`, so the backend should send the most important reviewer first.
+- **ButtonLink:** links to pages on this site use Next's `Link` and have no arrow.
 
 **Done when**
 
-- [ ] Picking a reviewer changes the quote, name and badge.
-- [ ] The controls don't jump when switching between the sample quotes.
+- [ ] The title and "See reviews" link to `/media/{mediaType}/{id}`.
+- [ ] With no reviews it shows the same message as MB-7, and "See reviews" is hidden.
+- [ ] "Where to watch" is hidden when `streamingUrl` is `null`.
+- [ ] Both buttons name the title for screen readers.
 
 ---
 
