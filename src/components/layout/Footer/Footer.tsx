@@ -1,18 +1,17 @@
 import styles from "./Footer.module.scss";
 import { Paragraph } from "@/elements/Paragraph/Paragraph";
-import Link from "next/link";
 
 export const Footer = () => {
   return (
     <div className={styles.footer}>
       <div>
         <Paragraph>Streaming data from</Paragraph>
-        <Link href="/">JustWatch</Link>
+        <a href="https://www.justwatch.com">JustWatch</a>
       </div>
 
       <div>
         <Paragraph>Images and details from</Paragraph>
-        <Link href="/">TMDB</Link>
+        <a href="https://www.themoviedb.org">TMDB</a>
       </div>
 
       <div>
