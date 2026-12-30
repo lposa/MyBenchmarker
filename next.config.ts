@@ -6,8 +6,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   sassOptions: {
-    // Makes the shared variables available in every .scss file.
-    additionalData: `@use "@/styles/variables" as *;`,
+    // Makes the shared variables and mixins available in every .scss file.
+    additionalData: `@use "@/styles/variables" as *; @use "@/styles/mixins" as *;`,
   },
   images: {
     remotePatterns: [
