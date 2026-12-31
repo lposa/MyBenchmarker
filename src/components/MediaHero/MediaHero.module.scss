@@ -1,0 +1,29 @@
+.backLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.release {
+  font-weight: 600;
+}
+
+.description {
+  max-width: 540px;
+}
+
+.streaming {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.unavailable {
+  max-width: 460px;
+  padding: 16px 20px;
+  border: 2px solid $white;
+}
