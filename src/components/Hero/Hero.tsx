@@ -13,14 +13,17 @@ export const Hero = ({ imageUrl, imageAlt, children }: IHeroProps) => {
     <section className={styles.hero} data-hero>
       <div className={styles.content}>{children}</div>
       <div className={styles.imageContainer}>
-        <Image
-          src={imageUrl}
-          alt={imageAlt}
-          fill
-          sizes="(width < 1024px) 100vw, 65vw"
-          loading="eager"
-          className={styles.image}
-        />
+        {imageUrl && (
+          <Image
+            key={imageUrl}
+            src={imageUrl}
+            alt={imageAlt}
+            fill
+            sizes="(width < 1024px) 100vw, 65vw"
+            loading="eager"
+            className={styles.image}
+          />
+        )}
       </div>
     </section>
   );

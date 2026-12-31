@@ -15,6 +15,7 @@ type TitleBase = {
   title: string;
   description: string;
   imageUrl: string;
+  backdropUrl: string;
   streamingService: string | null; // null when not streaming in the region
   streamingUrl: string | null; // null when not streaming in the region
   reviews: Review[]; // Empty when nobody in the Benchmark reviewed it
@@ -23,6 +24,7 @@ type TitleBase = {
 // One title from GET /movies or GET /television.
 export type TitleSummary = TitleBase & {
   releaseYear: number;
+  releaseDate: string | null; // null when TMDB has no date
 };
 
 // The full response of GET /movies and GET /television.
@@ -35,5 +37,4 @@ export type TitleDetails = TitleBase & {
   adult: boolean;
   releaseDate: string; // For example "2023-03-08"
   genreName: string[];
-  backdropUrl: string;
 };

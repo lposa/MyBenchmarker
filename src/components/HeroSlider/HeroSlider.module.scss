@@ -1,0 +1,37 @@
+.slider {
+  position: relative;
+}
+
+.controls {
+  position: absolute;
+  z-index: 2; // In front of the hero's text and photo
+  top: 348px; // Phones: on the photo, so they stay put when the text changes
+  right: $page-gutter;
+  display: flex;
+  align-items: center;
+  background: $black;
+  color: $white;
+
+  @include desktop-small {
+    top: auto;
+    bottom: 32px;
+  }
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.count {
+  margin: 0;
+  min-width: 56px;
+  text-align: center;
+  font-weight: 600;
+}

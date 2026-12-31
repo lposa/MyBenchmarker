@@ -4,8 +4,8 @@ import { Heading } from "@/elements/Heading/Heading";
 import { Paragraph } from "@/elements/Paragraph/Paragraph";
 import { SegmentedButtons } from "@/components/SegmentedButtons/SegmentedButtons";
 import { useState } from "react";
-import { sampleTitles } from "@/lib/sample-data";
 import { TitleCard } from "@/components/TitleCard/TitleCard";
+import { TitleSummary } from "@/lib/types";
 
 const TITLE_LIST_FILTER_OPTIONS = [
   {
@@ -22,15 +22,15 @@ const TITLE_LIST_FILTER_OPTIONS = [
   },
 ];
 
-export const TitleList = () => {
+export const TitleList = ({ titles }: { titles: TitleSummary[] }) => {
   const [selectedFilter, setSelectedFilter] = useState<string>(
     TITLE_LIST_FILTER_OPTIONS[0].value,
   );
 
   const filteredTitles =
     selectedFilter !== TITLE_LIST_FILTER_OPTIONS[0].value
-      ? sampleTitles.filter((title) => title.mediaType === selectedFilter)
-      : sampleTitles;
+      ? titles.filter((title) => title.mediaType === selectedFilter)
+      : titles;
 
   // With two cards per row, an odd number leaves the last card alone in its row
   const hasLoneCard = filteredTitles.length % 2 === 1;

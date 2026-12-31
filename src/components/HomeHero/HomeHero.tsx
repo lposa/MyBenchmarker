@@ -5,10 +5,10 @@ import { Hero } from "@/components/Hero/Hero";
 import { VerdictBadge } from "@/components/VerdictBadge/VerdictBadge";
 import { Heading } from "@/elements/Heading/Heading";
 import { Paragraph } from "@/elements/Paragraph/Paragraph";
-import type { TitleDetails } from "@/lib/types";
+import { TitleSummary } from "@/lib/types";
 
 interface IHomeHeroProps {
-  title: TitleDetails;
+  title: TitleSummary;
 }
 
 export const HomeHero = ({ title }: IHomeHeroProps) => {
@@ -16,7 +16,7 @@ export const HomeHero = ({ title }: IHomeHeroProps) => {
   const review = title.reviews.at(0);
 
   return (
-    <Hero imageUrl={title.backdropUrl} imageAlt="">
+    <Hero imageUrl={title?.backdropUrl} imageAlt="">
       <Heading as="h2" size="xl">
         <Link href={mediaHref}>{title.title}</Link>
       </Heading>
