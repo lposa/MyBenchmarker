@@ -1,28 +1,34 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { MediaHero } from "@/components/MediaHero/MediaHero";
-import { sampleTitleDetails } from "@/lib/sample-data";
 import { ReviewList } from "@/components/ReviewList/ReviewList";
+import { dhobyService } from "@/lib/services/dhoby";
 
-// The pages to build ahead of time. Only the sample title until MB-13.
-export function generateStaticParams() {
-  const { mediaType, id } = sampleTitleDetails;
-  return [{ mediaType, id: String(id) }];
-}
+type MediaPageProps = PageProps<"/media/[mediaType]/[id]">;
 
-export default async function MediaPage({
-  params,
-}: PageProps<"/media/[mediaType]/[id]">) {
+async function Media({ params }: MediaPageProps) {
   const { mediaType, id } = await params;
-  const title = sampleTitleDetails; // MB-13: load it from the API instead
 
-  if (mediaType !== title.mediaType || id !== String(title.id)) {
-    notFound();
-  }
+  if (mediaType !== "movie" && mediaType !== "tv") notFound();
+
+  const title = await dhobyService.getMediaById(mediaType, id);
+
+  if (!title) notFound();
 
   return (
-    <main>
+    <>
       <MediaHero title={title} />
       <ReviewList reviews={title.reviews} />
+    </>
+  );
+}
+
+export default function MediaPage(props: MediaPageProps) {
+  return (
+    <main>
+      <Suspense fallback={<p>Loading title…</p>}>
+        <Media {...props} />
+      </Suspense>
     </main>
   );
 }
