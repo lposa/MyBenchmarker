@@ -1,0 +1,54 @@
+.reviewListContainer {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+
+  .reviewListHeadingWrapper {
+    padding: 48px $page-gutter 32px;
+  }
+
+  .reviewList {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 1px solid $gray;
+
+    @include desktop-small {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .reviewBox {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px; // Space above the name
+      padding: 36px $page-gutter 32px;
+
+      // A line between reviews: above on phones, on the left on desktop
+      & + .reviewBox {
+        border-top: 1px solid $gray;
+
+        @include desktop-small {
+          border-top: none;
+          border-left: 1px solid $gray;
+        }
+      }
+
+      &Heading {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start; // Keeps the badge as wide as its text
+        gap: 16px;
+      }
+    }
+
+    .reviewerName {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .noReviews {
+      grid-column: 1 / -1;
+      padding: 36px $page-gutter 48px;
+    }
+  }
+}
